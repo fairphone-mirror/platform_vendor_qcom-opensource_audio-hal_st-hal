@@ -2839,7 +2839,13 @@ stdev_get_properties_extended(const struct sound_trigger_hw_device *dev)
             break;
         }
     }
-
+    if(strlen(hw_properties_extended.supported_model_arch) == 0)
+    {
+        int retCheck = sprintf(hw_properties_extended.supported_model_arch, "32fe89be-5205-3d4b-b8cf-55d650d9d200");
+        if (retCheck < 0){
+            ALOGW("%s(), sprintf fail", __FUNCTION__);
+        }
+    }
     pthread_mutex_unlock(&stdev->lock);
     return prop_hdr;
 
